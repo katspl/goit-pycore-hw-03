@@ -4,11 +4,13 @@ from datetime import datetime
 
 # Pозраховує кількість днів між заданою датою і поточною датою
 def get_days_from_today(date):
-    today = datetime.today()
-    another_date = datetime.strptime(date, "%Y-%m-%d")
-    days_diff = (today - another_date).days
-    return days_diff
-
+    try:
+        today = datetime.today()
+        another_date = datetime.strptime(date, "%Y-%m-%d")
+        days_diff = (today - another_date).days
+        return days_diff
+    except:
+        raise ValueError("Неправильний формат дати. Використовуйте 'YYYY-MM-DD'")
 print(get_days_from_today('2026-12-18'))
 
 
